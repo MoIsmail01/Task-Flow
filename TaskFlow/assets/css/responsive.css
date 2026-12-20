@@ -1,0 +1,26 @@
+/* responsive.css - tablet and mobile adjustments (loaded on every page) */
+@media (max-width: 1000px) {
+    .kanban-board { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+    .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); box-shadow: var(--shadow); }
+    .sidebar-open .sidebar { transform: translateX(0); }
+    .sidebar-open .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(0, 0, 0, 0.55); }
+    #menuToggle { display: inline-block; }
+    .topbar { padding: 0.8rem 1rem; }
+    .page { padding: 1rem; }
+}
+
+@media (max-width: 600px) {
+    .page-header { flex-direction: column; align-items: flex-start; }
+    .header-actions { width: 100%; }
+    .details { grid-template-columns: 1fr; gap: 0.2rem; }
+    .details dd { margin-bottom: 0.6rem; }
+    .inline-form { flex-direction: column; align-items: stretch; }
+    .search-bar { flex-direction: column; }
+    .search-bar .form-control { max-width: none; }
+    .form-actions { flex-direction: column; }
+    .stat-value { font-size: 1.5rem; }
+}

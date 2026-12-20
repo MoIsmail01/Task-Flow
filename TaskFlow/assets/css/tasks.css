@@ -1,0 +1,74 @@
+/* tasks.css - filters, Kanban board, comments, notifications */
+.filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; padding: 1rem; }
+
+/* Kanban */
+.kanban-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: start; }
+.kanban-column { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.kanban-column-head { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1rem; border-bottom: 3px solid var(--border); }
+.kanban-column-head h2 { margin: 0; font-size: 1rem; }
+.kanban-column-head .badge-count { background: var(--surface-2); color: var(--text); }
+.kanban-head-todo { border-bottom-color: var(--info); }
+.kanban-head-doing { border-bottom-color: var(--warning); }
+.kanban-head-done { border-bottom-color: var(--success); }
+.kanban-list { display: grid; gap: 0.75rem; align-content: start; min-height: 220px; padding: 0.75rem; transition: background var(--transition); }
+.kanban-list.drag-over { background: rgba(34, 197, 94, 0.07); outline: 2px dashed var(--primary); outline-offset: -6px; }
+
+.task-card {
+    display: grid; gap: 0.5rem; padding: 0.85rem; background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    transition: transform var(--transition), box-shadow var(--transition);
+    animation: alert-in 0.25s ease;
+}
+.task-card.movable { cursor: grab; }
+.task-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.task-card.dragging { opacity: 0.4; }
+.task-card-title { font-weight: 600; color: var(--text); }
+.task-card-project { font-size: 0.8rem; color: var(--text-muted); }
+.task-card-meta, .task-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.82rem; }
+.card-status-select { padding: 0.35rem 0.6rem; font-size: 0.85rem; }
+
+/* Comments */
+.comment { padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
+.comment-head { display: flex; align-items: center; gap: 0.75rem; }
+.comment-head form { margin-left: auto; }
+.comment p { margin: 0.4rem 0 0; }
+.comment-form { margin-top: 1rem; }
+.link-btn { padding: 0; background: none; border: 0; color: var(--danger); font: inherit; font-size: 0.85rem; cursor: pointer; }
+
+/* Notifications */
+.notification-list { margin: 0; padding: 0; list-style: none; }
+.notification { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 0.9rem 0.75rem; border-bottom: 1px solid var(--border); border-left: 3px solid transparent; }
+.notification.unread { background: rgba(34, 197, 94, 0.06); border-left-color: var(--primary); }
+.notification p { margin: 0.2rem 0; }
+
+
+/* Notification center */
+.notifications-page-header { align-items: flex-start; gap: 1rem; }
+.notifications-page-header p { margin: .35rem 0 0; }
+.notification-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.1rem 0 1rem; }
+.notification-filter { display: inline-flex; align-items: center; gap: .5rem; padding: .58rem .85rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-muted); text-decoration: none; font-size: .88rem; font-weight: 600; transition: all var(--transition); }
+.notification-filter:hover { border-color: var(--primary); color: var(--text); }
+.notification-filter.active { color: var(--primary-contrast); background: var(--primary); border-color: var(--primary); }
+.notification-filter > span { min-width: 1.35rem; padding: .08rem .35rem; border-radius: 999px; background: var(--surface-2); color: var(--text); text-align: center; font-size: .75rem; }
+.notification-filter.active > span { background: rgba(255,255,255,.2); color: #fff; }
+.notification-filter > i { min-width: 1.2rem; padding: .08rem .3rem; border-radius: 999px; background: #dc2626; color: #fff; text-align: center; font-size: .7rem; font-style: normal; }
+.notifications-card { padding: .35rem 1.15rem; }
+.notification { align-items: center; padding: 1rem .4rem; }
+.notification-type-icon { display: grid; place-items: center; flex: 0 0 2.5rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--surface-2); color: var(--text); font-size: 1.1rem; font-weight: 700; }
+.type-comments { color: #8b5cf6; background: rgba(139,92,246,.12); }
+.type-tasks { color: #0d9488; background: rgba(13,148,136,.12); }
+.type-projects { color: #2563eb; background: rgba(37,99,235,.12); }
+.type-members { color: #d97706; background: rgba(217,119,6,.12); }
+.type-system { color: var(--text-muted); }
+.notification-content { flex: 1; min-width: 0; }
+.notification-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.notification-category-tag { display: inline-flex; align-items: center; padding: .12rem .45rem; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.tag-comments { color: #8b5cf6; }
+.tag-tasks { color: #0d9488; }
+.tag-projects { color: #2563eb; }
+.tag-members { color: #d97706; }
+.notifications-empty { padding: 3rem 1rem; text-align: center; }
+.notifications-empty > span { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: rgba(13,148,136,.12); color: #0d9488; font-size: 1.5rem; }
+.notifications-empty h2 { margin: .8rem 0 .25rem; font-size: 1.15rem; }
+.notifications-empty p { margin: 0; }
+@media (max-width: 640px) { .notification { align-items: flex-start; flex-wrap: wrap; } .notification-type-icon { flex-basis: 2.2rem; width: 2.2rem; height: 2.2rem; } .notification form { margin-left: 2.7rem; } .notifications-page-header { flex-direction: column; } }

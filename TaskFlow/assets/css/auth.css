@@ -1,0 +1,59 @@
+/* auth.css - login and register pages */
+.auth-page {
+    display: grid;
+    place-items: center;
+    padding: 1.5rem 1rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    animation: card-in 0.4s ease;
+}
+
+.auth-brand {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.auth-subtitle { margin: 0 0 1.5rem; color: var(--text-muted); }
+.auth-footer { margin: 1.25rem 0 0; text-align: center; color: var(--text-muted); font-size: 0.92rem; }
+
+@keyframes card-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .auth-card { padding: 1.5rem 1.25rem; }
+}
+
+
+/* Login options */
+.auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px 0 18px;
+}
+.remember-label {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 0 !important;
+    font-weight: 400 !important;
+}
+.remember-checkbox {
+    width: auto !important;
+    margin: 0;
+}

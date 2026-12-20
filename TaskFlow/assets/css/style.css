@@ -1,0 +1,200 @@
+/* ==========================================================
+   style.css - design tokens + reusable components
+   Change the colors here and the whole app follows.
+   ========================================================== */
+:root {
+    color-scheme: dark;
+    --bg: #0b1220;
+    --surface: #121a2b;
+    --surface-2: #1a2438;
+    --border: #26324a;
+
+    --text: #e6edf7;
+    --text-muted: #93a1ba;
+
+    --primary: #22c55e;
+    --primary-hover: #16a34a;
+    --primary-contrast: #04210f;
+
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #38bdf8;
+
+    --radius: 10px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --transition: 0.2s ease;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+
+/* Light theme: activated by the theme switch and remembered per browser. */
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #edf2f8;
+    --border: #d9e1ec;
+    --text: #172033;
+    --text-muted: #64748b;
+    --primary: #16a34a;
+    --primary-hover: #15803d;
+    --primary-contrast: #ffffff;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --info: #0284c7;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+html, body, .sidebar, .topbar, .card, .stat-card, .form-control, .toast {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 { margin: 0 0 0.5rem; line-height: 1.25; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition),
+                color var(--transition), transform var(--transition);
+}
+.btn:hover { transform: translateY(-1px); text-decoration: none; }
+.btn-primary { background: var(--primary); color: var(--primary-contrast); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+.btn-block { width: 100%; }
+
+/* ---------- Forms ---------- */
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.form-control {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font: inherit;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+.form-hint { display: block; margin-top: 0.3rem; font-size: 0.8rem; color: var(--text-muted); }
+
+/* ---------- Alerts (flash messages) ---------- */
+.alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid;
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+    animation: alert-in 0.3s ease;
+    transition: opacity 0.3s ease;
+}
+.alert-success { color: var(--success); background: rgba(34, 197, 94, 0.1);  border-color: rgba(34, 197, 94, 0.4); }
+.alert-error   { color: var(--danger);  background: rgba(239, 68, 68, 0.1);  border-color: rgba(239, 68, 68, 0.4); }
+.alert-warning { color: var(--warning); background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.4); }
+.alert-info    { color: var(--info);    background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.4); }
+.alert-hide { opacity: 0; }
+.alert-close {
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+@keyframes alert-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Card & layout helpers ---------- */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+.app-main { max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
+
+/* ---------- Landing page ---------- */
+.landing { display: grid; place-items: center; padding: 2rem 1rem; text-align: center; }
+.landing-content { max-width: 560px; }
+.landing-content h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); color: var(--primary); }
+.landing-content p { color: var(--text-muted); font-size: 1.1rem; }
+.landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+
+/* Client-side validation and shared form controls */
+.form-control.invalid { border-color: var(--danger); }
+.field-error { display: block; margin-top: 0.3rem; font-size: 0.8rem; color: var(--danger); }
+textarea.form-control { resize: vertical; min-height: 90px; }
+select.form-control { cursor: pointer; }
+
+
+/* Explicit page-wide theme surfaces */
+html[data-theme="light"] body { background-color: var(--bg); color: var(--text); }
+html[data-theme="dark"] body { background-color: var(--bg); color: var(--text); }
+html[data-theme="light"] .auth-card { background-color: var(--surface); color: var(--text); border-color: var(--border); }
+
+/* Shared theme toggle: available on authenticated and authentication pages */
+.theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1rem;
+}
+.theme-toggle:hover { border-color: var(--primary); }
+.theme-toggle-icon { display: block; font-size: 1.2rem; line-height: 1; }
+.auth-theme-toggle { position: fixed; top: 1rem; right: 1rem; z-index: 1000; box-shadow: var(--shadow); }
